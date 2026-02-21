@@ -1,0 +1,41 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ScheduleBuilderResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "events_created": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "event_title": {"type": "string"},
+                "date": {"type": "string"},
+                "start_time": {"type": "string"},
+                "end_time": {"type": "string"},
+                "duration_hours": {"type": "number"},
+                "category": {"type": "string"},
+                "task_name": {"type": "string"}
+              },
+              "required": ["event_title", "date", "start_time", "end_time", "duration_hours", "category", "task_name"],
+              "additionalProperties": false
+            }
+          },
+          "total_events": {"type": "number"},
+          "total_study_hours": {"type": "number"},
+          "academic_hours": {"type": "number"},
+          "entrepreneurial_hours": {"type": "number"},
+          "schedule_summary": {"type": "string"}
+        },
+        "required": ["events_created", "total_events", "total_study_hours", "academic_hours", "entrepreneurial_hours", "schedule_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "PlanningCoordinatorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "deadlines_found": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_name": {"type": "string"},
+                "course_name": {"type": "string"},
+                "due_date": {"type": "string"},
+                "assignment_type": {"type": "string"},
+                "source": {"type": "string"}
+              },
+              "required": ["task_name", "course_name", "due_date", "assignment_type", "source"],
+              "additionalProperties": false
+            }
+          },
+          "prioritized_tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_name": {"type": "string"},
+                "category": {"type": "string"},
+                "due_date": {"type": "string"},
+                "priority_score": {"type": "number"},
+                "quadrant": {"type": "string"},
+                "estimated_hours": {"type": "number"}
+              },
+              "required": ["task_name", "category", "due_date", "priority_score", "quadrant", "estimated_hours"],
+              "additionalProperties": false
+            }
+          },
+          "schedule_created": {
+            "type": "object",
+            "properties": {
+              "total_events": {"type": "number"},
+              "total_study_hours": {"type": "number"},
+              "academic_hours": {"type": "number"},
+              "entrepreneurial_hours": {"type": "number"},
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "event_title": {"type": "string"},
+                    "date": {"type": "string"},
+                    "start_time": {"type": "string"},
+                    "end_time": {"type": "string"},
+                    "category": {"type": "string"}
+                  },
+                  "required": ["event_title", "date", "start_time", "end_time", "category"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["total_events", "total_study_hours", "academic_hours", "entrepreneurial_hours", "events"],
+            "additionalProperties": false
+          },
+          "overall_summary": {"type": "string"}
+        },
+        "required": ["deadlines_found", "prioritized_tasks", "schedule_created", "overall_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

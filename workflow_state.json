@@ -1,0 +1,79 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "planning_coordinator", "type": "Agent", "label": "Planning Coordinator", "nodeCategory": "agent"},
+      {"id": "deadline_extraction", "type": "Agent", "label": "Deadline Extraction Agent", "nodeCategory": "agent"},
+      {"id": "priority_analysis", "type": "Agent", "label": "Priority Analysis Agent", "nodeCategory": "agent"},
+      {"id": "schedule_builder", "type": "Agent", "label": "Schedule Builder Agent", "nodeCategory": "agent"},
+      {"id": "progress_tracker", "type": "Agent", "label": "Progress Tracker Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "planning_coordinator"},
+      {"source": "planning_coordinator", "target": "deadline_extraction"},
+      {"source": "planning_coordinator", "target": "priority_analysis"},
+      {"source": "planning_coordinator", "target": "schedule_builder"},
+      {"source": "input_node", "target": "progress_tracker"},
+      {"source": "planning_coordinator", "target": "output_node"},
+      {"source": "progress_tracker", "target": "output_node"}
+    ]
+  },
+  "agents": {
+    "planning_coordinator": {
+      "agent_id": "69994c4437b6d94b64a41b31",
+      "name": "Planning Coordinator",
+      "type": "manager",
+      "managed_agents": [
+        "69994c2b989b4f2ac3c26c40",
+        "69994c2cf67b8495c7543b12",
+        "69994c2df43190cdde8495d0"
+      ]
+    },
+    "deadline_extraction": {
+      "agent_id": "69994c2b989b4f2ac3c26c40",
+      "name": "Deadline Extraction Agent",
+      "type": "sub-agent",
+      "has_knowledge_base": true,
+      "rag_id": "69994bb43dc9e9e52826ae2c",
+      "rag_name": "studyflowsyllabikbgaxg",
+      "tools": ["GMAIL_FETCH_EMAILS"]
+    },
+    "priority_analysis": {
+      "agent_id": "69994c2cf67b8495c7543b12",
+      "name": "Priority Analysis Agent",
+      "type": "sub-agent",
+      "tools": ["GOOGLECALENDAR_LIST_EVENTS", "GOOGLECALENDAR_FIND_FREE_SLOTS"]
+    },
+    "schedule_builder": {
+      "agent_id": "69994c2df43190cdde8495d0",
+      "name": "Schedule Builder Agent",
+      "type": "sub-agent",
+      "tools": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_CALENDARS"]
+    },
+    "progress_tracker": {
+      "agent_id": "69994c2dcfb4f05aa49ea828",
+      "name": "Progress Tracker Agent",
+      "type": "independent",
+      "tools": ["GOOGLECALENDAR_LIST_EVENTS", "GOOGLECALENDAR_FIND_EVENT"]
+    }
+  },
+  "knowledge_bases": {
+    "studyflow_syllabi_kb": {
+      "rag_id": "69994bb43dc9e9e52826ae2c",
+      "rag_name": "studyflowsyllabikbgaxg",
+      "name": "StudyFlow Syllabi KB",
+      "linked_agent": "69994c2b989b4f2ac3c26c40"
+    }
+  },
+  "agent_ids": [
+    "69994c4437b6d94b64a41b31",
+    "69994c2b989b4f2ac3c26c40",
+    "69994c2cf67b8495c7543b12",
+    "69994c2df43190cdde8495d0",
+    "69994c2dcfb4f05aa49ea828"
+  ],
+  "rag_ids": [
+    "69994bb43dc9e9e52826ae2c"
+  ]
+}

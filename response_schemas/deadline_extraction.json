@@ -1,0 +1,47 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "DeadlineExtractionResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "deadlines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_name": {"type": "string"},
+                "course_name": {"type": "string"},
+                "due_date": {"type": "string"},
+                "assignment_type": {"type": "string"},
+                "description": {"type": "string"},
+                "source": {"type": "string"},
+                "urgency_level": {"type": "string"}
+              },
+              "required": ["task_name", "course_name", "due_date", "assignment_type", "description", "source", "urgency_level"],
+              "additionalProperties": false
+            }
+          },
+          "total_deadlines_found": {"type": "number"},
+          "sources_scanned": {
+            "type": "object",
+            "properties": {
+              "emails_scanned": {"type": "number"},
+              "syllabi_documents": {"type": "number"}
+            },
+            "required": ["emails_scanned", "syllabi_documents"],
+            "additionalProperties": false
+          },
+          "summary": {"type": "string"}
+        },
+        "required": ["deadlines", "total_deadlines_found", "sources_scanned", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

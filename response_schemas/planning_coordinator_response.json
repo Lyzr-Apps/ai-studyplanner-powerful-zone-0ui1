@@ -1,0 +1,82 @@
+{
+  "agent_name": "Planning Coordinator",
+  "agent_id": "69994c4437b6d94b64a41b31",
+  "description": "Orchestrates deadline extraction, priority analysis, and schedule generation; aggregates results into a unified study plan",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "deadlines_found": [
+      {
+        "task_name": "string",
+        "course_name": "string",
+        "due_date": "string",
+        "assignment_type": "string",
+        "source": "string"
+      }
+    ],
+    "prioritized_tasks": [
+      {
+        "task_name": "string",
+        "category": "string",
+        "due_date": "string",
+        "priority_score": "number",
+        "quadrant": "string",
+        "estimated_hours": "number"
+      }
+    ],
+    "schedule_created": {
+      "total_events": "number",
+      "total_study_hours": "number",
+      "academic_hours": "number",
+      "entrepreneurial_hours": "number",
+      "events": [
+        {
+          "event_title": "string",
+          "date": "string",
+          "start_time": "string",
+          "end_time": "string",
+          "category": "string"
+        }
+      ]
+    },
+    "overall_summary": "string"
+  },
+  "example_response": {
+    "deadlines_found": [
+      {
+        "task_name": "sample string",
+        "course_name": "sample string",
+        "due_date": "sample string",
+        "assignment_type": "sample string",
+        "source": "sample string"
+      }
+    ],
+    "prioritized_tasks": [
+      {
+        "task_name": "sample string",
+        "category": "sample string",
+        "due_date": "sample string",
+        "priority_score": 0,
+        "quadrant": "sample string",
+        "estimated_hours": 0
+      }
+    ],
+    "schedule_created": {
+      "total_events": 0,
+      "total_study_hours": 0,
+      "academic_hours": 0,
+      "entrepreneurial_hours": 0,
+      "events": [
+        {
+          "event_title": "sample string",
+          "date": "sample string",
+          "start_time": "sample string",
+          "end_time": "sample string",
+          "category": "sample string"
+        }
+      ]
+    },
+    "overall_summary": "sample string"
+  }
+}

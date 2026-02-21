@@ -1,0 +1,74 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ProgressTrackerResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "overall_completion_rate": {"type": "number"},
+              "weekly_study_hours": {"type": "number"},
+              "academic_hours": {"type": "number"},
+              "entrepreneurial_hours": {"type": "number"},
+              "balance_score": {"type": "number"},
+              "consistency_score": {"type": "number"},
+              "streak_days": {"type": "number"}
+            },
+            "required": ["overall_completion_rate", "weekly_study_hours", "academic_hours", "entrepreneurial_hours", "balance_score", "consistency_score", "streak_days"],
+            "additionalProperties": false
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pattern_type": {"type": "string"},
+                "description": {"type": "string"},
+                "impact": {"type": "string"}
+              },
+              "required": ["pattern_type", "description", "impact"],
+              "additionalProperties": false
+            }
+          },
+          "bottlenecks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "area": {"type": "string"},
+                "issue": {"type": "string"},
+                "suggested_fix": {"type": "string"}
+              },
+              "required": ["area", "issue", "suggested_fix"],
+              "additionalProperties": false
+            }
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "priority": {"type": "string"},
+                "expected_impact": {"type": "string"}
+              },
+              "required": ["title", "description", "priority", "expected_impact"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {"type": "string"}
+        },
+        "required": ["metrics", "patterns", "bottlenecks", "recommendations", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

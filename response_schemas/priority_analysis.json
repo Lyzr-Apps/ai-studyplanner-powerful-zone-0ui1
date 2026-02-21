@@ -1,0 +1,49 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "PriorityAnalysisResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "prioritized_tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_name": {"type": "string"},
+                "category": {"type": "string"},
+                "due_date": {"type": "string"},
+                "priority_score": {"type": "number"},
+                "quadrant": {"type": "string"},
+                "urgency_score": {"type": "number"},
+                "importance_score": {"type": "number"},
+                "estimated_hours": {"type": "number"},
+                "reasoning": {"type": "string"}
+              },
+              "required": ["task_name", "category", "due_date", "priority_score", "quadrant", "urgency_score", "importance_score", "estimated_hours", "reasoning"],
+              "additionalProperties": false
+            }
+          },
+          "balance_assessment": {
+            "type": "object",
+            "properties": {
+              "academic_percentage": {"type": "number"},
+              "entrepreneurial_percentage": {"type": "number"},
+              "recommendation": {"type": "string"}
+            },
+            "required": ["academic_percentage", "entrepreneurial_percentage", "recommendation"],
+            "additionalProperties": false
+          },
+          "summary": {"type": "string"}
+        },
+        "required": ["prioritized_tasks", "balance_assessment", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
